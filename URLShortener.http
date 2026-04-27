@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:5000
+@contentType = application/json
+
+### Health Check
+GET {{baseUrl}}/health
+
+###
+### Shorten a URL (with auto-generated code)
+POST {{baseUrl}}/api/urls/shorten
+Content-Type: {{contentType}}
+
+{
+  "longUrl": "https://github.com/your-username/your-awesome-project"
+}
+
+###
+### Shorten a URL (with custom code)
+POST {{baseUrl}}/api/urls/shorten
+Content-Type: {{contentType}}
+
+{
+  "longUrl": "https://www.example.com/documentation/api-reference",
+  "customCode": "docs"
+}
+
+###
+### Shorten a URL (with expiration - 24 hours)
+POST {{baseUrl}}/api/urls/shorten
+Content-Type: {{contentType}}
+
+{
+  "longUrl": "https://www.example.com/limited-time-offer",
+  "expirationMinutes": 1440
+}
+
+###
+### Shorten a URL (with custom code and expiration)
+POST {{baseUrl}}/api/urls/shorten
+Content-Type: {{contentType}}
+
+{
+  "longUrl": "https://www.example.com/temporary-link",
+  "customCode": "temp",
+  "expirationMinutes": 60
+}
+
+###
+### Get Statistics
+GET {{baseUrl}}/api/urls/stats/docs
+
+###
+### Check if Short Code Exists
+GET {{baseUrl}}/api/urls/exists/docs
+
+###
+### Redirect to Original URL
+GET {{baseUrl}}/docs
